@@ -1,0 +1,32 @@
+{
+  "name": "quizcraft-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered real-time quiz platform: type a topic, get a quiz, host it live for hundreds of players with a real-time leaderboard.",
+  "license": "MIT",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "loadtest": "npm run loadtest -w server --",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.3.3",
+    "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}
