@@ -15,7 +15,6 @@ An educator types a prompt → an LLM drafts the quiz → the educator reviews i
 ![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Gemini%20%7C%20OpenAI--compatible-8E75B2?logo=googlegemini&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-50%20passing-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
 
 [Demo](#-demo) · [Features](#-features) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [How it works](#-how-it-works) · [Performance](#-performance) · [API](#-api-reference) · [Deployment](#-deployment)
 
@@ -523,13 +522,3 @@ WebSockets work out of the box on all three. The Express server serves the built
 - [ ] **Team mode** and **self-paced homework mode**.
 - [ ] **AI answer verification pass**: a second LLM call that double-checks each answer key.
 - [ ] PWA and sound effects for players.
-
----
-
-## 🙏 Acknowledgements
-
-Project idea from _"6 Resume Projects That Will Actually Get You Hired in 2026"_ (AI Quiz Builder), inspired by Kahoot and Mentimeter.
-
-## 📄 License
-
-[MIT](LICENSE)
