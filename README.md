@@ -265,30 +265,32 @@ OPENAI_MODEL=llama3.1
 LLM output is treated as **untrusted input**. Nothing reaches a live game without passing validation.
 
 ```mermaid
-flowchart LR
-  A[Generate request<br/>Zod-validated] --> B[Prompt builder<br/>rules · difficulty guide ·<br/>source text in delimiters]
-  B --> C[LLM call<br/>structured JSON · timeout]
-  C -->|429 / 5xx / bad JSON| R[Retry with<br/>exponential backoff + jitter] --> C
-  C --> D[Extract JSON<br/>strip fences / prose]
-  D --> E[Normalise each question<br/>labels · T/F canonicalisation ·<br/>answer by index, letter or text]
-  E --> F[Validate + de-dupe<br/>shared Zod schema]
-  F --> G[Shuffle options<br/>remove position bias]
-  G --> H{Enough<br/>questions?}
-  H -- no --> B2[Top-up round<br/>"don't repeat these…"] --> C
-  H -- yes --> I[(Saved draft → editor)]
+flowchart TB
+  A["Generate request<br/>Zod-validated"] --> B["Prompt builder<br/>rules + difficulty guide"]
+  B --> C["LLM call<br/>structured JSON"]
+  C -->|"429 / 5xx / bad JSON"| R["Retry<br/>backoff + jitter"]
+  R --> C
+  C --> D["Extract JSON<br/>strip fences / prose"]
+  D --> E["Normalise<br/>labels, T/F, answer index"]
+  E --> F["Validate + de-dupe<br/>shared Zod schema"]
+  F --> G["Shuffle options<br/>remove position bias"]
+  G --> H{"Enough questions?"}
+  H -->|"no"| B2["Top-up round<br/>avoid repeats"]
+  B2 --> C
+  H -->|"yes"| I[("Saved draft → editor")]
 ```
 
-| Problem with raw LLM output                            | How it's handled (`server/src/ai/parse.ts`)                                                   |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| JSON wrapped in ` ```json ` fences or chatty text      | `extractJson` strips fences and falls back to the outermost `{…}` / `[…]`                     |
-| Options prefixed with `A)`, `(b)`, `3.`                | `stripOptionLabel`                                                                            |
-| Answer given as index, `"B"`, or the option text       | `resolveCorrectIndex` handles all three; out-of-range answers are **rejected**, never guessed |
-| True/False as `yes/no`, `t/f`, booleans                | Canonicalised to `["True", "False"]`                                                          |
-| Duplicate options or questions                         | Case-insensitive de-dupe; fingerprint-based question de-dupe across rounds                    |
-| **Correct answer is usually option A** (position bias) | Fisher–Yates shuffle, with the answer index tracked                                           |
-| Too few valid questions                                | Up to 2 extra "top-up" rounds (3 in total) that list existing questions to avoid              |
-| Prompt injection inside pasted notes                   | Notes wrapped in `<source>` tags and explicitly marked as untrusted data                      |
-| Wrong type, overlong text                              | Rejected with a reason (logged), and the UI shows a warning                                   |
+| Problem with raw LLM output | How it's handled (`server/src/ai/parse.ts`) |
+| --- | --- |
+| JSON wrapped in code fences or chatty text | `extractJson` strips fences and falls back to the outermost `{...}` / `[...]` |
+| Options prefixed with `A)`, `(b)`, `3.` | `stripOptionLabel` |
+| Answer given as index, `"B"`, or the option text | `resolveCorrectIndex` handles all three; out-of-range answers are **rejected**, never guessed |
+| True/False as `yes/no`, `t/f`, booleans | Canonicalised to `["True", "False"]` |
+| Duplicate options or questions | Case-insensitive de-dupe; fingerprint-based question de-dupe across rounds |
+| **Correct answer is usually option A** (position bias) | Fisher–Yates shuffle, with the answer index tracked |
+| Too few valid questions | Up to 2 extra "top-up" rounds (3 in total) that list existing questions to avoid |
+| Prompt injection inside pasted notes | Notes wrapped in `<source>` tags and explicitly marked as untrusted data |
+| Wrong type, overlong text | Rejected with a reason (logged), and the UI shows a warning |
 
 ### 2. Real-time game engine
 
