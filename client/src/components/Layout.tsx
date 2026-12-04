@@ -60,7 +60,7 @@ export function Layout() {
         QuizCraft AI · React + Node.js + Socket.IO + LLMs ·{' '}
         <a
           className="font-semibold text-violet-600 hover:underline"
-          href={import.meta.env.VITE_REPO_URL || 'https://github.com/'}
+          href={import.meta.env.VITE_REPO_URL || 'https://github.com/GS-Professional/AIQuizCraft'}
           target="_blank"
           rel="noreferrer"
         >
