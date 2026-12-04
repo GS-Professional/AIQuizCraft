@@ -39,7 +39,7 @@ Teachers, trainers and online instructors want quick, engaging knowledge checks,
 3. **Play live**: share a 6-digit PIN or QR code; students answer from any device, with speed-based scoring, answer streaks, a live answer distribution and a leaderboard after every question.
 4. **Analyse**: per-question accuracy, "topics to revisit" and CSV export after the game.
 
-> **Runs with zero setup.** With no API key the server switches to **demo mode** (a built-in question bank), and with no database it uses **in-memory storage**. Clone, `npm install`, `npm run dev`, and you're playing.
+> **Runs with zero setup.** With no API key the server switches to **demo mode** (a built-in question bank), and with no database it uses **in-memory storage**. Clone, `npm ci`, `npm run dev`, and you're playing.
 
 ---
 
@@ -188,9 +188,9 @@ flowchart LR
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/<your-username>/quizcraft-ai.git
-cd quizcraft-ai
-npm install
+git clone https://github.com/GS-Professional/AIQuizCraft.git
+cd AIQuizCraft
+npm ci
 ```
 
 ### 2. Configure (optional)
@@ -385,7 +385,7 @@ npm run typecheck   # strict TypeScript across all workspaces
 ## 📁 Project structure
 
 ```
-quizcraft-ai/
+AIQuizCraft/
 ├── shared/                     # @quizcraft/shared — used by client AND server
 │   └── src/
 │       ├── schemas.ts          # Zod schemas + inferred types (Quiz, Question, requests…)

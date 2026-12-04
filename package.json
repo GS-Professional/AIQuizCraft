@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "AI-powered real-time quiz platform: type a topic, get a quiz, host it live for hundreds of players with a real-time leaderboard.",
-  "license": "MIT",
   "workspaces": [
     "shared",
     "server",
